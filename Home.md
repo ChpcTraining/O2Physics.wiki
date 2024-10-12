@@ -1,6 +1,8 @@
-# Welcome to the O2Physics wiki!
-
 # Install O2 Physics
+
+See:
+
+https://aliceo2group.github.io/analysis-framework/docs/gettingstarted/installing.html
 
 ## WSL Alma9
 
@@ -114,6 +116,73 @@ Assuming keys are setup:
 git fetch origin
 ```
 
+# Making Changes
+
+First create a new branch and push changes to origin (forked/cloned repo):
+
+```
+git switch -c newbranch
+```
+
+Edit README.md file
+
+```
+git commit -a -m "first commit"
+```
+
+
+Only first time:
+
+```
+git push --set-upstream origin newbranch
+```
+
+```
+[root@BBarsch-NB1 O2Physics]# git push --set-upstream origin newbranch
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 303 bytes | 303.00 KiB/s, done.
+Total 3 (delta 2), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+remote:
+remote: Create a pull request for 'newbranch' on GitHub by visiting:
+remote:      https://github.com/ChpcTraining/O2Physics/pull/new/newbranch
+remote:
+To github.com:ChpcTraining/O2Physics.git
+ * [new branch]        newbranch -> newbranch
+branch 'newbranch' set up to track 'origin/newbranch'.
+[root@BBarsch-NB1 O2Physics]#
+```
+
+## Workflow
+
+Now you can push any local changes to your fork:
+
+```
+git push origin main
+```
+
+Fetch updates from the original repository (upstream):
+
+```
+git fetch upstream
+```
+
+Merge updates into your local branch (usually main):
+
+```
+git merge upstream/main
+```
+
+Push Changes to Your Fork, after making local changes, commit them and push to your fork:
+
+```
+git add .
+git commit -m "Describe your changes"
+git push origin main
+```
 
 # Resources
 
