@@ -27,7 +27,8 @@ dnf install -y alice-o2-full-deps alibuild
 ```
 mkdir -p ~/alice
 cd ~/alice
-alievn list
+aliBuild init O2Physics@master
+alienv list
 aliBuild build O2Physics -j 6
 ```
 
