@@ -1,3 +1,9 @@
+# Setup Grid Cert
+
+https://alice-doc.github.io/alice-analysis-tutorial/start/cert.html#convert-your-certificate-for-using-the-grid-tools
+
+https://alice-doc.github.io/alice-analysis-tutorial/building/custom.html
+
 # Install O2 Physics
 
 See:
