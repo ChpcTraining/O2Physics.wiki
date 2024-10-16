@@ -269,6 +269,11 @@ AnalysisResults.root  CMakeLists.txt   imgui.ini	  README.md
 AO2D.root	      dpl-config.json  myExampleTask.cxx
 ```
 
+You will see this as will as its running:
+
+![image](https://github.com/user-attachments/assets/7be1f5f0-b76f-4e9b-a940-1c82299c9f3c)
+
+
 ## View in Root Browser
 
 ```
