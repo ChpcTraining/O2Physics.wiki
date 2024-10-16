@@ -31,7 +31,7 @@ aliBuild buil O2Physics -j 2:
 
 ![image](https://github.com/user-attachments/assets/c7b177ee-41c2-4c8b-91a9-e24d1f2d29f7)
 
-See log_ubuntu_1.txt
+See [log_ubuntu_1.txt](https://github.com/ChpcTraining/O2Physics/blob/newbranch/dev/log_ubuntu.md)
 
 
 See:
