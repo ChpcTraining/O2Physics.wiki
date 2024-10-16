@@ -1,4 +1,4 @@
-# Setup Grid Cert
+# Setup Grid Cert (Optional)
 
 https://alice-doc.github.io/alice-analysis-tutorial/start/cert.html#convert-your-certificate-for-using-the-grid-tools
 
