@@ -6,6 +6,34 @@ https://alice-doc.github.io/alice-analysis-tutorial/building/custom.html
 
 # Install O2 Physics
 
+## Ubuntu 22.04
+
+
+
+O2 Physics Compile:
+
+```
+aliBuild build O2Physics
+```
+
+O2 Daily compile:
+
+![image](https://github.com/user-attachments/assets/823ea932-e072-4778-bc6a-f5fdc703f88f)
+
+
+![image](https://github.com/user-attachments/assets/f58448a7-370f-409f-8619-377f0495941e)
+
+Crashed, too much memory used all the cores and memory maxed out
+
+```
+aliBuild buil O2Physics -j 2:
+```
+
+![image](https://github.com/user-attachments/assets/c7b177ee-41c2-4c8b-91a9-e24d1f2d29f7)
+
+See log_ubuntu_1.txt
+
+
 See:
 
 https://aliceo2group.github.io/analysis-framework/docs/gettingstarted/installing.html
