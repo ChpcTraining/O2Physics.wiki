@@ -31,9 +31,11 @@ alienv list
 aliBuild build O2Physics
 ```
 
-1 hour - for initial downloads
-2 hours for o2daily on all cores
-7 hours for o2 physics with -j 2
+Time it took to install:
+
+- 1 hour - for initial downloads
+- 2 hours for o2daily on all cores
+- 7 hours for o2 physics with -j 2
 
 ### When done:
 
