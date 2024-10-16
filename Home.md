@@ -63,7 +63,7 @@ Development package O2Physics does not need rebuild
 alienv enter O2Physics/latest
 ```
 
-Now you run simulations...see:
+Now you run simulations...see: https://github.com/ChpcTraining/O2Physics/wiki/Running-Tutorial-Simulation
 
 ### O2 Physics Compile Images:
 
