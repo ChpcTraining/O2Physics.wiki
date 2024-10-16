@@ -489,6 +489,71 @@ Development package O2Physics does not need rebuild
     Please commit or remove them to avoid useless rebuilds.
 ```
 
+Run it:
+
+```
+rigel@rigel-Latitude-E6520:~/alice$ alienv enter O2Physics/latest
+Loading O2Physics/latest
+  Loading requirement: BASE/1.0 libffi/v3.2.1-9 lz4/v1.9.3-13
+    GCC-Toolchain/v13.2.0-alice1-3 zlib/v1.2.8-8 FreeType/v2.10.1-13
+    hdf5/1.10.9-4 AliEn-Runtime/v2-19-le-15 sqlite/v3.15.0-16
+    libpng/v1.6.34-13 Python/v3.9.16-21 Python-modules/1.0-37
+    boost/v1.83.0-alice2-18 OpenSSL/v1.1.1m-11 protobuf/v21.9-14
+    Clang/v18.1.8-4 utf8proc/v2.6.1-13 xsimd/8.1.0-22 arrow/v17.0.0-alice6-11
+    lhapdf/v6.5.2-7 HepMC/HEPMC_02_06_10-13 pythia/v8311-16
+    pythia6/428-alice2-13 generators/v1.0-40 fmt/10.1.1-13
+    FairLogger/v1.11.1-17 libuv/v1.40.0-15 GLFW/3.3.2-13 DebugGUI/v0.8.0-17
+    ms_gsl/4.0.0-13 curl/7.70.0-15 libInfoLogger/v2.7.3-1 GSL/v1.16-9
+    libxml2/v2.9.3-8 XRootD/v5.7.0-12 xjalienfs/1.6.3-4 Ppconsul/v0.2.3-39
+    xercesc/Xerces-C_3_2_5-7 GEANT4/v11.2.0-11 Vc/1.4.1-14 TBB/v2021.5.0-14
+    FFTW3/v3.3.9-14 lzma/v5.2.3-8 ROOT/v6-32-06-alice1-4 VMC/v2-0-66
+    vgm/v5-3-23 GEANT4_VMC/v6-6-p1-31 GEANT3/v4-4-5 simulation/v1.0-73
+    ZeroMQ/v4.3.5-12 FairMQ/v1.8.4-29 c-ares/1.18.1-14 re2/2019-09-01-13
+    grpc/v1.50.1-19 FairRoot/v18.4.9-alice3-51 HepMC3/3.3.0-21
+    Monitoring/v3.18.1-32 Configuration/v2.8.0-20 Common-O2/v1.6.3-1
+    libwebsockets/v4.3.2-15 JAliEn-ROOT/0.7.14-16 cgal/4.12.2-40 GMP/v6.2.1-9
+    fastjet/v3.4.1_1.052-alice2-31 libjalienO2/0.1.4-18 abseil/20220623.1-14
+    ONNXRuntime/v1.18.1-3 RapidJSON/v1.1.0-alice2-15 MLModels/20220530-5
+    bookkeeping-api/v0.93.0-5 O2/daily-20241015-0200-local1
+    KFParticle/v1.1-5-66 MCStepLogger/v0.6.1-21 VecGeom/v1.2.6-12
+Currently Loaded Modulefiles:
+ 1) BASE/1.0                        39) GEANT4/v11.2.0-11               
+ 2) libffi/v3.2.1-9                 40) Vc/1.4.1-14                     
+ 3) lz4/v1.9.3-13                   41) TBB/v2021.5.0-14                
+ 4) GCC-Toolchain/v13.2.0-alice1-3  42) FFTW3/v3.3.9-14                 
+ 5) zlib/v1.2.8-8                   43) lzma/v5.2.3-8                   
+ 6) FreeType/v2.10.1-13             44) ROOT/v6-32-06-alice1-4          
+ 7) hdf5/1.10.9-4                   45) VMC/v2-0-66                     
+ 8) AliEn-Runtime/v2-19-le-15       46) vgm/v5-3-23                     
+ 9) sqlite/v3.15.0-16               47) GEANT4_VMC/v6-6-p1-31           
+10) libpng/v1.6.34-13               48) GEANT3/v4-4-5                   
+11) Python/v3.9.16-21               49) simulation/v1.0-73              
+12) Python-modules/1.0-37           50) ZeroMQ/v4.3.5-12                
+13) boost/v1.83.0-alice2-18         51) FairMQ/v1.8.4-29                
+14) OpenSSL/v1.1.1m-11              52) c-ares/1.18.1-14                
+15) protobuf/v21.9-14               53) re2/2019-09-01-13               
+16) Clang/v18.1.8-4                 54) grpc/v1.50.1-19                 
+17) utf8proc/v2.6.1-13              55) FairRoot/v18.4.9-alice3-51      
+18) xsimd/8.1.0-22                  56) HepMC3/3.3.0-21                 
+19) arrow/v17.0.0-alice6-11         57) Monitoring/v3.18.1-32           
+20) lhapdf/v6.5.2-7                 58) Configuration/v2.8.0-20         
+21) HepMC/HEPMC_02_06_10-13         59) Common-O2/v1.6.3-1              
+22) pythia/v8311-16                 60) libwebsockets/v4.3.2-15         
+Use alienv list to list loaded modules. Use exit to exit this environment.
+[O2Physics/latest] ~/alice $> cd O2Physics/Tutorials/PWGMM/
+[O2Physics/latest] ~/alice/O2Physics/Tutorials/PWGMM $> ls
+AnalysisResults.root  CMakeLists.txt   imgui.ini	  README.md
+AO2D.root	      dpl-config.json  myExampleTask.cxx
+[O2Physics/latest] ~/alice/O2Physics/Tutorials/PWGMM $> o2-analysistutorial-mm-my-example-task --aod-file AO2D.root 
+[INFO] Loading metadata from file AO2D.root in PID 179129
+[INFO] Metadata for file "AO2D.root":
+[INFO] - O2Version: 1.2.0
+[INFO] - LPMProductionTag: LHC23zzh
+[INFO] - ROOTVersion: 6.30/01
+
+```
+
+
 Output:
 
 ![image](https://github.com/user-attachments/assets/8a790908-4318-4bfa-a245-b8abdcd6d549)
