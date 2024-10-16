@@ -292,3 +292,207 @@ root [2] new TBrowser
 ```
 
 ![image](https://github.com/user-attachments/assets/858c6de0-24cd-4091-b87d-6ae2c15d335e)
+
+## Edit, compile, run
+
+Update code
+
+```
+// Copyright 2019-2020 CERN and copyright holders of ALICE O2.
+// See https://alice-o2.web.cern.ch/copyright for details of the copyright holders.
+// All rights not expressly granted are reserved.
+//
+// This software is distributed under the terms of the GNU General Public
+// License v3 (GPL Version 3), copied verbatim in the file "COPYING".
+//
+// In applying this license CERN does not waive the privileges and immunities
+// granted to it by virtue of its status as an Intergovernmental Organization
+// or submit itself to any jurisdiction.
+///
+/// \brief This task is an empty skeleton that fills simple eta and pt histograms.
+///        it is meant to be a blank page for further developments.
+/// \author everyone
+
+#include "Framework/runDataProcessing.h"
+#include "Framework/AnalysisTask.h"
+
+using namespace o2;
+using namespace o2::framework;
+
+struct myExampleTask {
+  // Histogram registry: an object to hold your histograms
+  HistogramRegistry histos{"histos", {}, OutputObjHandlingPolicy::AnalysisObject};
+
+  // Configurable number of bins for the pT histogram
+  Configurable<int> nBinsPt{"nBinsPt", 100, "N bins in pT histo"};
+
+  void init(InitContext const&)
+  {
+    // define axes for eta and pt
+    const AxisSpec axisEta{30, -1.5, +1.5, "#eta"};
+    const AxisSpec axisPt{nBinsPt, 0, 10, "p_{T}"}; // added
+
+    // create histograms
+    histos.add("etaHistogram", "etaHistogram", kTH1F, {axisEta});
+    histos.add("ptHistogram", "ptHistogram", kTH1F, {axisPt}); //added
+  }
+
+  void process(aod::TracksIU const& tracks)
+  {
+    for (auto& track : tracks) {
+      // Fill eta histogram
+      histos.fill(HIST("etaHistogram"), track.eta());
+
+      // Fill pT histogram
+      histos.fill(HIST("ptHistogram"), track.pt());
+    }
+  }
+};
+
+WorkflowSpec defineDataProcessing(ConfigContext const& cfgc)
+{
+  return WorkflowSpec{
+    adaptAnalysisTask<myExampleTask>(cfgc)};
+}
+
+```
+
+Build:
+
+```
+rigel@rigel-Latitude-E6520:~/alice$ aliBuild build O2Physics
+
+==> Packages will be built in the following order:
+     - Alice-GRID-Utils@0.0.7
+     - GCC-Toolchain@v13.2.0-alice1
+     - O2-customization@v1.0.0
+     - alibuild-recipe-tools@v0.2.5
+     - lzma@v5.2.3
+     - libffi@v3.2.1
+     - lhapdf@v6.5.2
+     - GMP@v6.2.1
+     - libtirpc@libtirpc-1-1-4
+     - zlib@v1.2.8
+     - UUID@alice/v2.27.1
+     - bz2@8ca1faa31f396d94ab927b257f3a05236c84e330
+     - AliEn-CAs@f62625ede780d455b3b7878064bcfee6bd9a4f53
+     - MLModels@20220530
+     - GSL@release-1-16
+     - Python-modules-list@1.0
+     - ITSResponse@v1.0.0
+     - MPFR@v3.1.3
+     - ApMon-CPP@v2.2.8-alice6
+     - OpenSSL@OpenSSL_1_1_1m
+     - libxml2@v2.9.3
+     - FreeType@VER-2-10-1
+     - CMake@v3.28.1
+     - AliEn-Runtime@v2-19-le
+     - FairCMakeModules@v1.0.0
+     - ms_gsl@v4.0.0
+     - curl@curl-7_70_0
+     - double-conversion@v3.1.5
+     - ninja@v1.11.1.g95dee.kitware.jobserver-1
+     - TBB@v2021.5.0
+     - HepMC@HEPMC_02_06_10
+     - re2@2019-09-01
+     - protobuf@v21.9
+     - FFTW3@v3.3.9
+     - abseil@20220623.1
+     - c-ares@cares-1_18_1
+     - libpng@v1.6.34
+     - libuv@v1.40.0
+     - json-c@json-c-0.17-20230812
+     - GLFW@3.3.2
+     - hdf5@hdf5-1_10_9
+     - utf8proc@v2.6.1
+     - pythia6@428-alice2
+     - lz4@v1.9.3
+     - libjalienO2@0.1.4
+     - sqlite@v3.15.0
+     - xercesc@v3.2.5
+     - fmt@10.1.1
+     - Vc@1.4.1
+     - RapidJSON@091de040edb3355dcf2f4a18c425aec51b906f08
+     - flatbuffers@v24.3.25
+     - Clang@llvmorg-18.1.8-alice2
+     - ZeroMQ@v4.3.5
+     - googlebenchmark@v1.6.1
+     - grpc@v1.50.1
+     - libwebsockets@v4.3.2
+     - DebugGUI@v0.8.0
+     - Python@v3.9.16
+     - GEANT4@v11.2.0
+     - FairLogger@v1.11.1
+     - VecGeom@v1.2.6
+     - xsimd@8.1.0
+     - bookkeeping-api@@aliceo2/bookkeeping@0.93.0
+     - Python-modules@1.0
+     - XRootD@v5.7.0
+     - boost@v1.83.0-alice2
+     - xjalienfs@1.6.3
+     - ONNXRuntime@v1.18.1
+     - FairMQ@v1.8.4
+     - Ppconsul@v0.2.3
+     - libInfoLogger@v2.7.3
+     - pythia@v8311
+     - cgal@4.12.2
+     - Common-O2@v1.6.3
+     - arrow@apache-arrow-17.0.0-alice6
+     - Configuration@v2.8.0
+     - Monitoring@v3.18.1
+     - generators@vAN-20210812
+     - fastjet@v3.4.1_1.052-alice2
+     - ROOT@v6-32-06-alice1
+     - VMC@v2-0
+     - JAliEn-ROOT@0.7.14
+     - vgm@v5-3
+     - HepMC3@3.3.0
+     - KFParticle@alice/v1.1-5
+     - GEANT3@v4-4
+     - MCStepLogger@v0.6.1
+     - GEANT4_VMC@v6-6-p1
+     - simulation@v1.0
+     - FairRoot@v18.4.9-alice3
+     - O2@daily-20241015-0200
+     - O2Physics (development package)
+
+==> You have packages in development mode (O2Physics).
+    This means their source code can be freely modified under:
+    
+      /home/rigel/alice/<package_name>
+    
+    aliBuild does not automatically update such packages to avoid work loss.
+    In most cases this is achieved by doing in the package source directory:
+    
+      git pull --rebase
+    
+==> Updating repositories: done  
+WARNING: You have untracked changes in /home/rigel/alice/O2Physics, so aliBuild cannot detect whether it needs to rebuild the package. Therefore, the package is being rebuilt unconditionally. Please use 'git add' and/or 'git commit' to track your changes in git.
+==> Compiling O2Physics@master (use --debug for full output): done      
+Development package O2Physics does not need rebuild
+
+==> Build of O2Physics successfully completed on `rigel-Latitude-E6520'.
+    Your software installation is at:
+    
+      /home/rigel/alice/sw/ubuntu2204_x86-64
+    
+    You can use this package by loading the environment:
+    
+      alienv enter O2Physics/latest-master-o2
+
+==> Build directory for devel package O2Physics:
+    /home/rigel/alice/sw/BUILD/O2Physics-latest/O2Physics
+
+==> Untracked files in the following directories resulted in a rebuild of the associated package and its dependencies:
+    /home/rigel/alice/O2Physics
+    
+    Please commit or remove them to avoid useless rebuilds.
+```
+
+Output:
+
+![image](https://github.com/user-attachments/assets/8a790908-4318-4bfa-a245-b8abdcd6d549)
+
+
+![image](https://github.com/user-attachments/assets/1da0d06c-9070-460c-ba37-19407cf1fd3b)
+
