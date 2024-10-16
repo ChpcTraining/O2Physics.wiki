@@ -67,10 +67,6 @@ Now you run simulations...see: https://github.com/ChpcTraining/O2Physics/wiki/Ru
 
 ### O2 Physics Compile Images:
 
-```
-aliBuild build O2Physics
-```
-
 O2 Daily compile:
 
 ![image](https://github.com/user-attachments/assets/823ea932-e072-4778-bc6a-f5fdc703f88f)
@@ -92,64 +88,6 @@ See [log_ubuntu_1.txt](https://github.com/ChpcTraining/O2Physics/blob/newbranch/
 See:
 
 https://aliceo2group.github.io/analysis-framework/docs/gettingstarted/installing.html
-
-## WSL Alma9
-
-As root:
-
-```
-dnf install -y epel-release dnf-plugins-core
-dnf update -y
-dnf config-manager --set-enabled crb
-dnf group install -y 'Development Tools'
-cat << EOF > /etc/yum.repos.d/alice-system-deps.repo
-[alice-system-deps]
-name=alice-system-deps
-baseurl=https://s3.cern.ch/swift/v1/alibuild-repo/RPMS/o2-full-deps_el9.x86-64/
-enabled=1
-gpgcheck=0
-EOF
-dnf update -y
-dnf install -y alice-o2-full-deps alibuild
-```
-
-```
-mkdir -p ~/alice
-cd ~/alice
-aliBuild init O2Physics@master
-alienv list
-aliBuild build O2Physics -j 6
-```
-
-```
-...
-==> Updating repositories: done
-==> Compiling O2Physics@master (use --debug for full output): done
-Development package O2Physics does not need rebuild
-
-==> Build of O2Physics successfully completed on `BBarsch-NB1'.
-    Your software installation is at:
-
-      /root/alice/sw/slc9_x86-64
-
-    You can use this package by loading the environment:
-
-      alienv enter O2Physics/latest-master-o2
-
-==> Build directory for devel package O2Physics:
-    /root/alice/sw/BUILD/O2Physics-latest/O2Physics
-[root@BBarsch-NB1 alice]#
-```
-
-```
-alienv enter O2Physics/latest
-```
-
-Preferred:
-
-```
-alienv enter O2Physics/latest ninja/latest
-```
 
 ### Check resources for alibuid
 
