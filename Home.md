@@ -8,9 +8,62 @@ https://alice-doc.github.io/alice-analysis-tutorial/building/custom.html
 
 ## Ubuntu 22.04
 
+```
+sudo apt update -y
+sudo apt install -y curl libcurl4-gnutls-dev build-essential gfortran libmysqlclient-dev xorg-dev libglu1-mesa-dev libfftw3-dev libxml2-dev git unzip autoconf automake autopoint texinfo gettext libtool libtool-bin pkg-config bison flex libperl-dev libbz2-dev swig liblzma-dev libnanomsg-dev rsync lsb-release environment-modules libglfw3-dev libtbb-dev python3-dev python3-venv python3-pip graphviz libncurses-dev software-properties-common gtk-doc-tools
+```
 
+### Install AliBuild
 
-O2 Physics Compile:
+```
+sudo add-apt-repository ppa:alisw/ppa  
+sudo apt update
+sudo apt install python3-alibuild
+```
+
+### Prep & Install:
+
+```
+mkdir -p ~/alice
+cd ~/alice
+aliBuild init O2Physics@master
+alienv list
+aliBuild build O2Physics
+```
+
+1 hour - for initial downloads
+2 hours for o2daily on all cores
+7 hours for o2 physics with -j 2
+
+### When done:
+
+```
+...
+==> Updating repositories: done
+==> Compiling O2Physics@master (use --debug for full output): done
+Development package O2Physics does not need rebuild
+
+==> Build of O2Physics successfully completed on `BBarsch-NB1'.
+    Your software installation is at:
+
+      /root/alice/sw/slc9_x86-64
+
+    You can use this package by loading the environment:
+
+      alienv enter O2Physics/latest-master-o2
+
+==> Build directory for devel package O2Physics:
+    /root/alice/sw/BUILD/O2Physics-latest/O2Physics
+[root@BBarsch-NB1 alice]#
+```
+
+```
+alienv enter O2Physics/latest
+```
+
+Now you run simulations...see:
+
+### O2 Physics Compile Images:
 
 ```
 aliBuild build O2Physics
