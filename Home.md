@@ -71,7 +71,7 @@ Now you run simulations...see: https://github.com/ChpcTraining/O2Physics/wiki/Ru
 
 ![image](https://github.com/user-attachments/assets/9e2bee63-e94c-484a-a15d-2ccd2b93f7f5)
 
-went up to 39GB Ram
+went up to 45GB at 30%
 
 ### O2 Physics Compile Images:
 
