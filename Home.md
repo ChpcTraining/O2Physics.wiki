@@ -65,6 +65,14 @@ alienv enter O2Physics/latest
 
 Now you run simulations...see: https://github.com/ChpcTraining/O2Physics/wiki/Running-Tutorial-Simulation
 
+### O2 Install on Sebowa 48GB Ram VM
+
+![image](https://github.com/user-attachments/assets/8e32f38b-b9a8-4a92-83f6-cf9469665c48)
+
+![image](https://github.com/user-attachments/assets/9e2bee63-e94c-484a-a15d-2ccd2b93f7f5)
+
+went up to 32GB Ram
+
 ### O2 Physics Compile Images:
 
 O2 Daily compile:
