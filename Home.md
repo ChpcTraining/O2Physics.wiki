@@ -28,7 +28,7 @@ mkdir -p ~/alice
 cd ~/alice
 aliBuild init O2Physics@master
 alienv list
-aliBuild build O2Physics
+aliBuild build O2Physics -j 2
 ```
 
 Time it took to install:
